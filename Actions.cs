@@ -3,10 +3,13 @@
 
 public static class Actions
 {
+    private const int TrapDamage = 3;           // урон от ловушки
+
     // Шаг на соседнюю клетку: dx и dy — на сколько меняются x и y (например, шаг вправо — dx = 1, dy = 0).
     //   — в стену пройти нельзя;
     //   — если на клетке живой монстр, игрок не идёт, а бьёт его;
     //   — в выход без ключа пройти нельзя;
+    //   — если на клетке ловушка, игрок теряет здоровье;
     //   — если на клетке лежит предмет, игрок подбирает его;
     //   — если игрок встал на выход, игра выиграна.
     public static string Move(Game game, int dx, int dy)
@@ -28,6 +31,12 @@ public static class Actions
 
         player.MoveTo(newX, newY);
         string message = "Вы перешли на клетку (" + newX + ", " + newY + ").";
+
+        if (game.Map.IsTrap(newX, newY))
+        {
+            player.TakeDamage(TrapDamage);
+            message += " Ловушка! -" + TrapDamage + " HP.";
+        }
 
         FloorItem loot = game.FindLootAt(newX, newY);
         if (loot != null)
@@ -81,6 +90,16 @@ public static class Actions
             if (old != null)
                 player.Bag.Add(old);
             return "Вы взяли в руки: " + item.Name + ". Атака: " + player.Attack + ".";
+        }
+
+        if (item.Kind == Item.Armor)
+        {
+            Item old = player.Shield;
+            player.Bag.RemoveAt(index);
+            player.EquipShield(item);
+            if (old != null)
+                player.Bag.Add(old);
+            return "Вы надели: " + item.Name + ". Броня: " + player.Armor + ".";
         }
 
         return item.Name + ": этот предмет нельзя использовать.";

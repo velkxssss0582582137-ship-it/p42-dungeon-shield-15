@@ -14,6 +14,12 @@ public static class Catalog
         return new Item("Меч", Item.Weapon, 3, 12);
     }
 
+    // Щит: броня, сила 2, цена 10.
+    public static Item Shield()
+    {
+        return new Item("Щит", Item.Armor, 2, 10);
+    }
+
     public static Item Key()
     {
         return new Item("Ключ", Item.Key, 0, 0);

@@ -164,9 +164,9 @@ y = 9   ##########
 
 | Задача | Какие файлы изменили | Что добавили: класс, метод, свойство, строка |
 |---|---|---|
-| 1. Ловушка | | |
-| 2. Щит | | |
-| 3. Броня защищает | | |
+| 1. Ловушка | `GameMap.cs`, `Levels.cs`, `Actions.cs` | `GameMap.TrapTile`, `GameMap.IsTrap`, строка `y = 5` в `Levels.MapRows`, проверка ловушки в `Actions.Move` |
+| 2. Щит | `Item.cs`, `Catalog.cs`, `Levels.cs`, `Player.cs`, `Actions.cs`, `Renderer.cs` | `Item.Armor`, `Catalog.Shield`, товар в `Levels.CreateGoods`, `Player.Shield`, `Player.Armor`, `Player.EquipShield`, ветка `Item.Armor` в `Actions.UseItem`, вывод брони в `Renderer.Status` |
+| 3. Броня защищает | `Combat.cs` | Использование `player.Armor` в `Combat.MonsterAttacks` |
 
 ## Как выполнить
 
